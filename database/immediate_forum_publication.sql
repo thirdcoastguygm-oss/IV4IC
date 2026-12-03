@@ -1,0 +1,4 @@
+alter table public.forum_topics alter column status set default 'published';
+alter table public.forum_posts alter column status set default 'published';
+alter policy topic_insert on public.forum_topics with check(author_id=(select auth.uid()) and status='published' and coalesce((select auth.jwt()->>'is_anonymous'),'false')='false');
+alter policy post_insert on public.forum_posts with check(author_id=(select auth.uid()) and status='published' and coalesce((select auth.jwt()->>'is_anonymous'),'false')='false' and exists(select 1 from public.forum_topics t where t.id=topic_id and t.status='published'));
