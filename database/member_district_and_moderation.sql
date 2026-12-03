@@ -1,0 +1,10 @@
+alter table public.member_profiles add column district_id text references public.congressional_districts(id);
+grant update(district_id) on public.member_profiles to authenticated;
+create index member_profiles_district_idx on public.member_profiles(district_id);
+grant select,update(status) on public.forum_topics,public.forum_posts to authenticated;
+create policy staff_topic_read on public.forum_topics for select to authenticated using(exists(select 1 from public.member_roles r where r.user_id=(select auth.uid()) and r.role in ('admin','moderator')));
+create policy staff_post_read on public.forum_posts for select to authenticated using(exists(select 1 from public.member_roles r where r.user_id=(select auth.uid()) and r.role in ('admin','moderator')));
+create policy staff_topic_update on public.forum_topics for update to authenticated using(exists(select 1 from public.member_roles r where r.user_id=(select auth.uid()) and r.role in ('admin','moderator'))) with check(exists(select 1 from public.member_roles r where r.user_id=(select auth.uid()) and r.role in ('admin','moderator')));
+create policy staff_post_update on public.forum_posts for update to authenticated using(exists(select 1 from public.member_roles r where r.user_id=(select auth.uid()) and r.role in ('admin','moderator'))) with check(exists(select 1 from public.member_roles r where r.user_id=(select auth.uid()) and r.role in ('admin','moderator')));
+grant select on public.moderation_reports to authenticated;
+create policy report_read on public.moderation_reports for select to authenticated using(reporter_id=(select auth.uid()) or exists(select 1 from public.member_roles r where r.user_id=(select auth.uid()) and r.role in ('admin','moderator')));
