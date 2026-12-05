@@ -74,13 +74,12 @@ function BallotAccessResources({states, ballots, resources, loading}) {
   return (
     <section id="resources">
       <h2>How to get on the ballot as an independent</h2>
-      <p>Start with your state and the office you want to run for. Once you know the signature goal, you can recruit a small team and give each volunteer a manageable target. For example, 10 volunteers gathering 50 signatures each would collect 500 signatures. Kentucky’s 2028 U.S. House guide calls for 400 signatures from registered voters in the district, plus the candidate’s signature and a filing fee. <a href={stateFilingGuides.KY}>See Kentucky’s guide</a>.</p>
       <ol>
-        <li><strong>Get the official petition.</strong> Ask your elections office which form applies and whether it must approve the form before you collect signatures.</li>
-        <li><strong>Find your signature target.</strong> Check how many valid signatures you need, who can sign, whether signatures must come from specific districts or counties, and whether there’s a filing fee or an alternative to a petition.</li>
-        <li><strong>Plan your petition drive.</strong> Recruit volunteers, review the rules for circulators and witnesses, and gather more than the minimum in case some signatures are rejected. Check whether local election officials must certify signatures before you submit them.</li>
+        <li><strong>Find the right district.</strong> For a U.S. House race, use the <a href="https://www.house.gov/representatives/find-your-representative">U.S. House district lookup</a> and write down the district number. Senate and presidential petitions are statewide, but some states also require signatures from specific places.</li>
+        <li><strong>Get your signature goal and the official form.</strong> Choose your state below. Read “How many signatures do I need?” If the number changes by district and the state hasn’t published a chart, ask the elections office for the official number. Ask when you can start and who can sign.</li>
+        <li><strong>Gather signatures and turn them in.</strong> If you need 400 valid signatures, ten volunteers collecting 50 each gives you 500 to check. Aim above the minimum in case some are rejected, and stay within any filing cap. Check whether a local office must verify the sheets first.</li>
       </ol>
-      <p>Click your state’s filing guidelines below for the exact dates you can start circulating, any earlier certification deadlines, and the final filing deadline. Closed-cycle records give you a starting point for planning.</p>
+      <p>Click your state’s filing guidelines below for the forms, the dates you can start collecting and the deadlines to turn everything in. Use prior election figures to plan, then check the rules for the election you want to enter.</p>
       <p><label htmlFor="ballot-state">Choose your state</label>{' '}
         <select id="ballot-state" value={selectedState} onChange={event => setSelectedState(event.target.value)}>
           <option value="">Select a state</option>
@@ -97,13 +96,26 @@ function BallotAccessResources({states, ballots, resources, loading}) {
           {records.map(record => {
             const researchDate = new Intl.DateTimeFormat('en-US', {timeZone: 'UTC'}).format(new Date(record.verified_at));
             const prefix = stateName + '. ';
-            const details = record.requirements.startsWith(prefix) ? record.requirements.slice(prefix.length) : record.requirements;
+            const entry = record.requirements.startsWith(prefix) ? record.requirements.slice(prefix.length) : record.requirements;
+            const [cycleNote, signatureGuide, details] = entry.split('\n\n');
             return (
               <article key={record.id}>
                 <h4>{record.office} · {record.election_year}</h4>
                 <p><small>Best info available at the date of research {researchDate}</small></p>
-                <p>{details}</p>
-                <p><a href={record.source_url}>Source for this {record.election_year} entry</a></p>
+                {signatureGuide ? (
+                  <>
+                    <p>{cycleNote}</p>
+                    <p><strong>How many signatures do I need?</strong> {signatureGuide}</p>
+                    <p><a href={record.source_url}>Source for this signature rule</a></p>
+                    <p><a href={stateFilingGuides[selectedState] || electionOfficeDirectory}>{stateName} filing guidelines for dates and deadlines</a></p>
+                    {details && <details><summary>More about filing</summary><p>{details}</p></details>}
+                  </>
+                ) : (
+                  <>
+                    <p>{entry}</p>
+                    <p><a href={record.source_url}>Source for this {record.election_year} entry</a></p>
+                  </>
+                )}
               </article>
             );
           })}
