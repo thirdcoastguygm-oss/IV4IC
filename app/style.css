@@ -25,3 +25,9 @@ header{padding:6px 24px}header h1{font-size:22px;line-height:1.15;margin:0 0 2px
 .community-forum-layout .forum-directory{max-height:min(70vh,42rem);overflow:auto;padding-right:.75rem;border-right:1px solid #d8dee6}
 .forum-discussion h3:first-child{margin-top:.5rem}
 @media(max-width:760px){.community-forum-layout{display:block}.community-forum-layout .forum-directory{max-height:min(55vh,32rem);padding-right:0;border-right:0}}
+
+.mission-page{max-width:65rem;line-height:1.55}
+.mission-introduction{display:grid;grid-template-columns:minmax(0,1fr) minmax(10rem,15rem);gap:1.5rem;align-items:center}
+.mission-introduction img{width:100%;height:auto}
+.mission-page li{margin:.5rem 0}
+@media(max-width:650px){.mission-introduction{display:block}.mission-introduction img{max-width:15rem}}
