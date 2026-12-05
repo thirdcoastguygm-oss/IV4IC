@@ -1,0 +1,21 @@
+import {notFound} from 'next/navigation';
+import fs from 'node:fs';
+import path from 'node:path';
+const directory=path.join(process.cwd(),'archive','wix');
+export const dynamicParams=false;
+export function generateStaticParams(){return fs.readdirSync(directory).filter(f=>f.endsWith('.json')).map(f=>({slug:f.slice(0,-5)}))}
+function read(slug){if(!/^[a-z0-9-]+$/.test(slug))notFound();const file=path.join(directory,slug+'.json');if(!fs.existsSync(file))notFound();return JSON.parse(fs.readFileSync(file,'utf8'))}
+export async function generateMetadata({params}){const p=read((await params).slug);return {title:p.title+' | IV4IC',description:p.excerpt}}
+function safe(u){try{const x=new URL(u);return ['https:','http:'].includes(x.protocol)?x.href:undefined}catch{return undefined}}
+function Node({n}){const children=(n.nodes||[]).map((c,i)=><Node key={i} n={c}/>);switch(n.type){
+case 'TEXT':{let t=n.textData?.text||'';for(const d of n.textData?.decorations||[]){if(d.type==='BOLD')t=<strong>{t}</strong>;if(d.type==='ITALIC')t=<em>{t}</em>;if(d.type==='LINK'){const u=safe(d.linkData?.link?.url);if(u)t=<a href={u} rel="noopener noreferrer">{t}</a>}}return t}
+case 'PARAGRAPH':return <p style={{whiteSpace:'pre-wrap'}}>{children.length?children:<br/>}</p>;
+case 'HEADING':{const H='h'+Math.min(6,Math.max(2,Number(n.headingData?.level)||2));return <H>{children}</H>}
+case 'BULLETED_LIST':return <ul>{children}</ul>;
+case 'ORDERED_LIST':return <ol>{children}</ol>;
+case 'LIST_ITEM':return <li>{children}</li>;
+case 'BLOCKQUOTE':return <blockquote>{children}</blockquote>;
+case 'CAPTION':return <figcaption>{children}</figcaption>;
+case 'IMAGE':{const d=n.imageData||{},id=d.image?.src?.id;const u=safe(d.image?.src?.url)||(id&&/^[a-zA-Z0-9_.~-]+$/.test(id)?'https://static.wixstatic.com/media/'+id:undefined);return <figure style={{margin:'1.5rem 0',textAlign:'center'}}>{u&&<img src={u} alt={d.altText||d.caption||''} style={{maxWidth:'100%',height:'auto'}}/>}{children.length?children:d.caption&&<figcaption>{d.caption}</figcaption>}</figure>}
+default:return <>{children}</>}}
+export default async function Article({params}){const p=read((await params).slug);const cover=safe(p.media?.wixMedia?.image?.url);const video=safe(p.media?.embedMedia?.video?.url);return <><header><h1>IV4IC — The After Party</h1><nav><a href="/">Home</a><a href="/#articles">All articles</a><a href="/#community">Community</a><a href="/#pledges">Pledges</a></nav></header><main style={{maxWidth:900,margin:'auto',padding:'1.5rem'}}><article><h1>{p.title}</h1>{p.firstPublishedDate&&<p><time dateTime={p.firstPublishedDate}>{new Date(p.firstPublishedDate).toLocaleDateString('en-US',{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'})}</time></p>}{cover&&p.media?.displayed&&<img src={cover} alt="" style={{maxWidth:'100%',height:'auto'}}/>}{video&&<p><a href={video} rel="noopener noreferrer">Watch original accompanying video</a></p>}{p.richContent.nodes.map((n,i)=><Node key={i} n={n}/>)}</article><p><a href="/#articles">Return to all articles</a></p></main></>}
