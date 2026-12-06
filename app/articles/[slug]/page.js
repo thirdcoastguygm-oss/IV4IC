@@ -21,6 +21,8 @@ case 'CAPTION':return <figcaption>{children}</figcaption>;
 case 'IMAGE':{const d=n.imageData||{},id=d.image?.src?.id;const u=safe(d.image?.src?.url)||(id&&/^[a-zA-Z0-9_.~-]+$/.test(id)?'https://static.wixstatic.com/media/'+id:undefined);return <figure style={{margin:'1.5rem 0',textAlign:'center'}}>{u&&<img src={u} alt={d.altText||d.caption||''} style={{maxWidth:'100%',height:'auto'}}/>}{children.length?children:d.caption&&<figcaption>{d.caption}</figcaption>}</figure>}
 default:return <>{children}</>}}
 const discussionPrompts = {
+  'the-takeaway-for-2028-no-one-is-really-talking-about':
+    'Who in your district would you trust to represent you? Ask in your district forum and share one thing you could do to help that person run. If you want to be an independent ambassador, start by inviting one neighbor into that conversation.',
   'we-built-the-wealth-why-are-we-living-on-the-trickle':
     'Ask your district forum what a living wage would cover where you live and what you’d ask an independent candidate to change first. Bring one neighbor into that conversation.',
   'the-founding-fathers-warned-us-about-party-politics':
