@@ -12,6 +12,16 @@ const categories = [
 
 const media = [
   {
+    title: 'Anti-Partisanship',
+    category: 'graphics',
+    src: '/images/anti-partisanship.webp',
+    filename: 'IV4IC-anti-partisanship.webp',
+    format: 'WebP',
+    alt: 'A personal statement about 30 years of anti-partisanship, criticizing the two-party system and challenging the idea that independents are spoilers.',
+    width: 1920,
+    height: 1200,
+  },
+  {
     title: 'IV4IC logo',
     category: 'graphics',
     src: '/images/iv4ic-logo.webp',
