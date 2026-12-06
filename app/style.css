@@ -80,3 +80,51 @@ header{padding:6px 24px}header h1{font-size:22px;line-height:1.15;margin:0 0 2px
 .civic-invitation-compact p:last-child {
   margin-bottom: 0;
 }
+
+.media-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 20px;
+}
+
+.media-filters button {
+  margin: 0;
+  background: white;
+  color: #203b59;
+}
+
+.media-filters button[aria-pressed="true"] {
+  background: #203b59;
+  color: white;
+  border-color: #203b59;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 300px));
+  gap: 16px;
+}
+
+.media-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  margin: 0;
+}
+
+.media-card h3 {
+  margin: 0;
+}
+
+.media-card img,
+.media-card video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.media-card .civic-action {
+  justify-self: start;
+}
