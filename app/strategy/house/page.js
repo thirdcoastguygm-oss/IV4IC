@@ -1,0 +1,40 @@
+import Home from '../../page';
+
+export const metadata = {
+  title: 'U.S. House Strategy | IV4IC',
+  description: 'Why IV4IC is starting with a goal of electing at least 45 independent U.S. House members.',
+};
+
+export default function HouseStrategyPage() {
+  return (
+    <Home view="house-strategy">
+      <section className="mission-page" aria-labelledby="house-strategy-heading">
+        <h2 id="house-strategy-heading">Why start with the U.S. House?</h2>
+        <p>
+          Our starting goal is to elect at least 45 independent U.S. House members, just over 10% of
+          the House’s 435 voting seats. Our mission also calls for electing six independent U.S. senators.
+        </p>
+        <p>
+          House races are decided district by district, and every seat comes up for election every two years.
+          That gives local volunteers a chance to find candidates, help them get on the ballot, and talk to
+          neighbors about what they want from their representative.
+        </p>
+        <p>
+          When the major parties are closely divided, independent representatives can help decide close votes.
+          They can use that influence to press for changes their constituents want and work with members of either party.
+        </p>
+        <h3>Get started in your district</h3>
+        <ol>
+          <li><a href="/community">Find your state or district forum</a> and connect with local volunteers.</li>
+          <li><a href="/resources">Check your state’s ballot-access guide</a> for petition requirements and official filing dates.</li>
+          <li><a href="/pledges">Review the voter and candidate pledges</a> before reaching out to potential candidates.</li>
+        </ol>
+        <p>
+          <a href="/articles/why-the-independent-movement-should-start-with-the-u-s-house-of-representatives">
+            Read the full article on starting with the House
+          </a>
+        </p>
+      </section>
+    </Home>
+  );
+}

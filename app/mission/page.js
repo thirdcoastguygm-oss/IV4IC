@@ -17,7 +17,7 @@ export default function MissionPage() {
             <p>
               Welcome to the After Party, the movement to break free from the two-party duopoly and create a Congress that
               serves the people—not the parties, lobbies, or special interests. Our mission is to inspire, educate, and
-              mobilize voters to elect at least 35 independent representatives in the House and six independent senators
+              mobilize voters to elect at least 45 independent representatives in the House and six independent senators
               as a start. Together, they can help prevent either party from gaining unchecked control of Congress.
             </p>
           </div>
@@ -56,9 +56,10 @@ export default function MissionPage() {
         </p>
         <p>
           The After Party gives voters the tools, guides, and forums to act on that warning. Together, we can elect
-          independent representatives who answer directly to the people they serve. Thirty-five independent House members
+          independent representatives who answer directly to the people they serve. Forty-five independent House members
           and six independent senators are starting targets for this next chapter of the American experiment.
         </p>
+        <p><a href="/strategy/house">Why start with the U.S. House?</a></p>
       </section>
     </Home>
   );
