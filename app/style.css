@@ -31,3 +31,42 @@ header{padding:6px 24px}header h1{font-size:22px;line-height:1.15;margin:0 0 2px
 .mission-introduction img{width:100%;height:auto}
 .mission-page li{margin:.5rem 0}
 @media(max-width:650px){.mission-introduction{display:block}.mission-introduction img{max-width:15rem}}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 5px;
+}
+
+.site-brand-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.site-brand-mark img {
+  width: 100%;
+  height: auto;
+  transform: scale(1.55);
+}
+
+.site-brand-mark:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+.site-brand p {
+  margin-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .site-brand-mark {
+    width: 44px;
+    height: 44px;
+  }
+}
