@@ -57,6 +57,11 @@ const invitations = {
     action: 'Discuss the pledges in your district',
     href: districtForum,
   },
+  candidates: {
+    prompt: 'Ask candidates in your district how they would put the pledge into practice.',
+    action: 'Find your district forum',
+    href: districtForum,
+  },
   media: {
     prompt: 'Share one item and ask what people in your district want from their next representative.',
     action: 'Find your district forum',
