@@ -124,7 +124,7 @@ export default function ForumDirectory({forums, states, districtId, selected, on
   }
 
   return (
-    <nav className="forum-directory" aria-label="Discussion forums">
+    <nav id="district-forums" className="forum-directory" aria-label="Discussion forums">
       <DistrictLookup forums={forums} onSelect={onSelect} />
       {memberForum && <p className="member-forum-link">My district: {forumLink(memberForum)}</p>}
       <details open={selected && !selectedState ? true : undefined}>
@@ -133,7 +133,7 @@ export default function ForumDirectory({forums, states, districtId, selected, on
           {nationalForums.map(forum => <li key={forum.id}>{forumLink(forum)}</li>)}
         </ul>
       </details>
-      <details open={selectedState ? true : undefined}>
+      <details id="state-forums" open={selectedState ? true : undefined}>
         <summary>States</summary>
         <ul>
           {states.map(state => {
