@@ -179,17 +179,7 @@ header{padding:6px 24px}header h1{font-size:22px;line-height:1.15;margin:0 0 2px
   font-size: 14px;
 }
 
-.quote-controls {
-  display: flex;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.quote-controls button {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 6px 10px;
-  margin: 0;
-  background: #e9eff6;
-  color: #203b59;
+.quote-panel:focus-visible {
+  outline: 2px solid #20558a;
+  outline-offset: 3px;
 }
