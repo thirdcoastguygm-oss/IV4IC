@@ -12,7 +12,8 @@ export default function HouseStrategyPage() {
         <h2 id="house-strategy-heading">Why start with the U.S. House?</h2>
         <p>
           Our starting goal is to elect at least 45 independent U.S. House members, just over 10% of
-          the House’s 435 voting seats. Our mission also calls for electing six independent U.S. senators.
+          the House’s 435 voting seats. Our <a href="/strategy/senate">Senate strategy</a> starts with six independent U.S. senators
+          in the first election cycle.
         </p>
         <p>
           House races are decided district by district, and every seat comes up for election every two years.
