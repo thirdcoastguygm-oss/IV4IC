@@ -183,3 +183,33 @@ header{padding:6px 24px}header h1{font-size:22px;line-height:1.15;margin:0 0 2px
   outline: 2px solid #20558a;
   outline-offset: 3px;
 }
+
+.pledge-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 12px;
+  margin: 16px 0 24px;
+}
+
+.pledge-totals > div {
+  padding: 14px;
+  border: 1px solid #d8dee6;
+  border-radius: 8px;
+  background: #f5f6f8;
+}
+
+.pledge-totals h4,
+.pledge-totals p {
+  margin: 0 0 8px;
+}
+
+.pledge-totals .pledge-count {
+  color: #203b59;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.pledge-totals ol {
+  margin: 0;
+  padding-left: 1.5rem;
+}
