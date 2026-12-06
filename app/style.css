@@ -213,3 +213,10 @@ header{padding:6px 24px}header h1{font-size:22px;line-height:1.15;margin:0 0 2px
   margin: 0;
   padding-left: 1.5rem;
 }
+
+.candidate-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 0 16px;
+  max-width: 620px;
+}

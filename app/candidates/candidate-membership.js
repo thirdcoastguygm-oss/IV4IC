@@ -18,8 +18,16 @@ function checked(result) {
   return result.data;
 }
 
-export function CandidateDirectory({ db }) {
+export function CandidateDirectory({ db, states, districts }) {
   const [candidates, setCandidates] = useState(null);
+  const [state, setState] = useState('');
+  const [district, setDistrict] = useState('');
+  const stateName = states.find(item => item.code === state)?.name;
+  const stateDistricts = districts.filter(item => item.state_code === state);
+  const visibleCandidates = candidates?.filter(candidate =>
+    (!stateName || candidate.state_name === stateName) &&
+    (district === '' || candidate.office === 'senate' || candidate.district_number === Number(district))
+  );
   const [error, setError] = useState('');
   useEffect(() => {
     let active = true;
@@ -38,12 +46,38 @@ export function CandidateDirectory({ db }) {
 
   return (
     <section aria-labelledby="candidate-directory-heading">
-      <h2 id="candidate-directory-heading">Candidate pledge signers</h2>
-      <p>See who has signed the <a href="/pledges#candidate-pledge">Independent Candidate Pledge</a> and which race they’re running in.</p>
+      <h2 id="candidate-directory-heading">Find independent candidates</h2>
+      <p>Browse congressional candidates who have signed the <a href="/pledges#candidate-pledge">Independent Candidate Pledge</a>.</p>
+      <div className="candidate-filters">
+        <label>State
+          <select value={state} onChange={event => {
+            setState(event.target.value);
+            setDistrict('');
+          }}>
+            <option value="">All states</option>
+            {states.map(item => <option key={item.code} value={item.code}>{item.name}</option>)}
+          </select>
+        </label>
+        <label>Congressional district
+          <select value={district} disabled={!state || !stateDistricts.length} onChange={event => setDistrict(event.target.value)}>
+            <option value="">{state ? 'All districts' : 'Choose a state first'}</option>
+            {stateDistricts.map(item => (
+              <option key={item.id} value={item.district_number}>
+                {item.district_number === 0 ? 'At large' : `District ${item.district_number}`}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {district !== '' && <p>Statewide U.S. Senate races are included.</p>}
       {error && <p role="alert">{error}</p>}
       {!candidates && !error && <p role="status">Loading candidate signers…</p>}
-      {candidates?.length === 0 && <p>No approved candidates have signed yet.</p>}
-      {candidates?.map(candidate => (
+      {candidates && <p role="status">
+        {visibleCandidates.length === 0
+          ? (stateName ? 'No pledge signers found for this selection.' : 'No approved candidates have signed yet.')
+          : `${visibleCandidates.length} ${visibleCandidates.length === 1 ? 'candidate' : 'candidates'} found.`}
+      </p>}
+      {visibleCandidates?.map(candidate => (
         <article key={candidate.id}>
           <h3>{candidate.name}</h3>
           <p>{raceLabel(candidate)}</p>
