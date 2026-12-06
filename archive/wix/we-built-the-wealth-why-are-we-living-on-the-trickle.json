@@ -466,5 +466,13 @@
         ]
       }
     ]
+  },
+  "media": {
+    "editorialImage": {
+      "url": "/images/editorials/main-street-trickle.webp",
+      "alt": "Main Street workers hold an empty bucket under a spigot releasing one coin from a tank full of money.",
+      "width": 1200,
+      "height": 800
+    }
   }
 }

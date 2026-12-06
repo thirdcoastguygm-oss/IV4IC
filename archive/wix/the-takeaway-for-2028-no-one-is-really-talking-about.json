@@ -308,5 +308,13 @@
         ]
       }
     ]
+  },
+  "media": {
+    "editorialImage": {
+      "url": "/images/editorials/2028-election.webp",
+      "alt": "A voter casts a ballot while two startled party bosses look on from piles of cash.",
+      "width": 1200,
+      "height": 800
+    }
   }
 }
