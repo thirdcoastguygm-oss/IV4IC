@@ -20,4 +20,19 @@ case 'BLOCKQUOTE':return <blockquote>{children}</blockquote>;
 case 'CAPTION':return <figcaption>{children}</figcaption>;
 case 'IMAGE':{const d=n.imageData||{},id=d.image?.src?.id;const u=safe(d.image?.src?.url)||(id&&/^[a-zA-Z0-9_.~-]+$/.test(id)?'https://static.wixstatic.com/media/'+id:undefined);return <figure style={{margin:'1.5rem 0',textAlign:'center'}}>{u&&<img src={u} alt={d.altText||d.caption||''} style={{maxWidth:'100%',height:'auto'}}/>}{children.length?children:d.caption&&<figcaption>{d.caption}</figcaption>}</figure>}
 default:return <>{children}</>}}
-export default async function Article({params}){const p=read((await params).slug);const cover=safe(p.media?.wixMedia?.image?.url);const video=safe(p.media?.embedMedia?.video?.url);return <><header><SiteBrand /><nav><a href="/">Home</a><a href="/articles">All articles</a><a href="/community">Community</a><a href="/pledges">Pledges</a></nav></header><main style={{maxWidth:900,margin:'auto',padding:'1.5rem'}}><article><h1>{p.title}</h1>{p.firstPublishedDate&&<p><time dateTime={p.firstPublishedDate}>{new Date(p.firstPublishedDate).toLocaleDateString('en-US',{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'})}</time></p>}{cover&&p.media?.displayed&&<img src={cover} alt="" style={{maxWidth:'100%',height:'auto'}}/>}{video&&<p><a href={video} rel="noopener noreferrer">Watch original accompanying video</a></p>}{p.richContent.nodes.map((n,i)=><Node key={i} n={n}/>)}<ParticipationCallout view={p.useParticipationCallout ? "election" : "article"}/></article><p><a href="/articles">Return to all articles</a></p></main></>}
+const discussionPrompts = {
+  'the-founding-fathers-warned-us-about-party-politics':
+    'Pick one warning from the founders and ask where your neighbors see it playing out in Congress today.',
+  'the-benefits-of-electing-independents':
+    'Ask your neighbors which benefit matters most to them and how they’d know an independent representative had delivered it.',
+  'why-the-independent-movement-should-start-with-the-u-s-house-of-representatives':
+    'Ask your neighbors what would make an independent House campaign viable in your district and who would help get it started.',
+  'what-an-independent-candidate-should-pledge-to-do-and-not-do-to-truly-represent-the-people':
+    'Choose one pledge and ask your neighbors how they’d hold their representative to it.',
+  'time-to-rip-the-band-aids-off-a-path-to-universal-healthcare':
+    'Ask your neighbors what one healthcare change they would want an independent candidate to address.',
+  'tips-for-engaging-maga':
+    'Try opening a conversation by asking what the other person wants from their representative. Bring one point of agreement to your district forum.',
+};
+
+export default async function Article({params}){const p=read((await params).slug);const cover=safe(p.media?.wixMedia?.image?.url);const video=safe(p.media?.embedMedia?.video?.url);return <><header><SiteBrand /><nav><a href="/">Home</a><a href="/articles">All articles</a><a href="/community">Community</a><a href="/pledges">Pledges</a></nav></header><main style={{maxWidth:900,margin:'auto',padding:'1.5rem'}}><article><h1>{p.title}</h1>{p.firstPublishedDate&&<p><time dateTime={p.firstPublishedDate}>{new Date(p.firstPublishedDate).toLocaleDateString('en-US',{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'})}</time></p>}{cover&&p.media?.displayed&&<img src={cover} alt="" style={{maxWidth:'100%',height:'auto'}}/>}{video&&<p><a href={video} rel="noopener noreferrer">Watch original accompanying video</a></p>}{p.richContent.nodes.map((n,i)=><Node key={i} n={n}/>)}<ParticipationCallout view={p.useParticipationCallout ? "election" : "article"} prompt={discussionPrompts[p.slug]}/></article><p><a href="/articles">Return to all articles</a></p></main></>}

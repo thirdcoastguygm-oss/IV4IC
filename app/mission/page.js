@@ -18,7 +18,8 @@ export default function MissionPage() {
               Welcome to the After Party, the movement to break free from the two-party duopoly and create a Congress that
               serves the people—not the parties, lobbies, or special interests. Our mission is to inspire, educate, and
               mobilize voters to elect at least 45 independent representatives in the House and six independent senators
-              in our first election cycle. Together, they can help prevent either party from gaining unchecked control of Congress.
+              in our first election cycle. In a closely divided Congress, independents can help decide close votes
+              and press for the changes their constituents want.
             </p>
           </div>
           <img
@@ -50,9 +51,12 @@ export default function MissionPage() {
         </ul>
 
         <p>
-          The American experiment has stalled. It’s time to take the next step. In his Farewell Address, George Washington
-          warned that unchecked party rivalry could threaten liberty. His warning still matters when parties that have held
-          power for generations come to serve only their own ends.
+          The American experiment has stalled. It’s time to take the next step. In his{' '}
+          <a href="https://www.senate.gov/artandhistory/history/resources/pdf/Washingtons_Farewell_Address.pdf">Farewell Address</a>,
+          George Washington warned that unchecked party rivalry could threaten liberty. In{' '}
+          <a href="https://guides.loc.gov/federalist-papers/text-1-10">Federalist No. 10</a>, James Madison argued that a republic
+          should limit the harm a faction can do when it gains power. Their concerns raise a question we can ask today.
+          When party leaders and constituents disagree, who has the power to hold a representative accountable?
         </p>
         <p>
           The After Party gives voters the tools, guides, and forums to act on that warning. Together, we can elect

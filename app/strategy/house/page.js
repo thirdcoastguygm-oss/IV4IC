@@ -24,6 +24,12 @@ export default function HouseStrategyPage() {
           When the major parties are closely divided, independent representatives can help decide close votes.
           They can use that influence to press for changes their constituents want and work with members of either party.
         </p>
+        <h3>Talk about what it would take to win</h3>
+        <p>
+          If someone asks whether an independent would split the vote, acknowledge that it can happen
+          in a close race. Then ask what it would take for an independent to earn enough support to win
+          in your district. Who already has people’s trust? What issues could bring neighbors together?
+        </p>
         <h3>Get started in your district</h3>
         <ol>
           <li><a href="/community">Find your state or district forum</a> and connect with local volunteers.</li>
