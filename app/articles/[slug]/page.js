@@ -21,6 +21,8 @@ case 'CAPTION':return <figcaption>{children}</figcaption>;
 case 'IMAGE':{const d=n.imageData||{},id=d.image?.src?.id;const u=safe(d.image?.src?.url)||(id&&/^[a-zA-Z0-9_.~-]+$/.test(id)?'https://static.wixstatic.com/media/'+id:undefined);return <figure style={{margin:'1.5rem 0',textAlign:'center'}}>{u&&<img src={u} alt={d.altText||d.caption||''} style={{maxWidth:'100%',height:'auto'}}/>}{children.length?children:d.caption&&<figcaption>{d.caption}</figcaption>}</figure>}
 default:return <>{children}</>}}
 const discussionPrompts = {
+  'we-built-the-wealth-why-are-we-living-on-the-trickle':
+    'Ask your district forum what a living wage would cover where you live and what you’d ask an independent candidate to change first. Bring one neighbor into that conversation.',
   'the-founding-fathers-warned-us-about-party-politics':
     'Pick one warning from the founders and ask where your neighbors see it playing out in Congress today.',
   'the-benefits-of-electing-independents':

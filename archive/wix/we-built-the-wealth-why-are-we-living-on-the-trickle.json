@@ -1,0 +1,470 @@
+{
+  "slug": "we-built-the-wealth-why-are-we-living-on-the-trickle",
+  "title": "We Built the Wealth. Why Are We Living on the Trickle?",
+  "excerpt": "For nearly half a century, American workers have produced more while their pay has lagged. Neither party has rebuilt an economy that sends those gains back to workers and Main Street.",
+  "firstPublishedDate": "2026-12-06T19:00:00Z",
+  "richContent": {
+    "nodes": [
+      {
+        "type": "PARAGRAPH",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "Work a full week. Help the company produce more than it did last year. Then apply for help buying groceries because your paycheck still comes up short. We’ve treated that as an ordinary feature of American capitalism for so long that we barely stop to ask who’s getting the benefit of your work."
+            }
+          }
+        ]
+      },
+      {
+        "type": "PARAGRAPH",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "That’s the question both parties should have been forced to answer decades ago. Republicans keep making the case for tax cuts whose gains will supposedly flow down. Democratic leaders are more willing to help families pay the bills. That help matters. But after decades of changing which party runs Washington, workers are still waiting for a larger share of the wealth they create."
+            }
+          }
+        ]
+      },
+      {
+        "type": "HEADING",
+        "headingData": {
+          "level": 2
+        },
+        "nodes": [
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "Our grandparents had a better shot at moving up"
+            }
+          }
+        ]
+      },
+      {
+        "type": "PARAGRAPH",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "In the decades after World War II, pay and productivity generally rose together. Since late 1979, the Economic Policy Institute estimates that net output per hour rose about 96 percent through the third quarter of 2026, while inflation-adjusted hourly compensation, including benefits, for private-sector production and nonsupervisory workers rose about 33 percent. The country got much better at producing wealth. Workers’ pay grew about a third as much."
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": " "
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "Economic Policy Institute",
+              "decorations": [
+                {
+                  "type": "LINK",
+                  "linkData": {
+                    "link": {
+                      "url": "https://www.epi.org/productivity-pay-gap/"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "PARAGRAPH",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "Researchers led by Raj Chetty found that roughly nine in ten Americans born in 1940 had higher inflation-adjusted household incomes at age 30 than their parents did at the same age. For those born in the 1980s, it was closer to one in two. The researchers attributed most of that decline to how unevenly growth was shared. The older economy shut many Americans out of opportunities through discrimination. We can recover the broad sharing of gains and extend it to people who were denied a fair shot the first time."
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": " "
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "Opportunity Insights",
+              "decorations": [
+                {
+                  "type": "LINK",
+                  "linkData": {
+                    "link": {
+                      "url": "https://opportunityinsights.org/paper/the-fading-american-dream/"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": " · "
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "Economic Policy Institute",
+              "decorations": [
+                {
+                  "type": "LINK",
+                  "linkData": {
+                    "link": {
+                      "url": "https://www.epi.org/productivity-pay-gap/"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "PARAGRAPH",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "By the second quarter of 2026, the wealthiest 1 percent held roughly a third of household net worth, according to Federal Reserve data. The bottom half held just over 2 percent. Half the country works, earns, buys, and pays into this economy as part of the larger population, yet households in that bottom half collectively own a tiny share of its net wealth. How much financial freedom does that leave when a car breaks down or someone needs to take a week off?"
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": " "
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "Federal Reserve wealth data",
+              "decorations": [
+                {
+                  "type": "LINK",
+                  "linkData": {
+                    "link": {
+                      "url": "https://www.federalreserve.gov/releases/z1/dataviz/dfa/"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": " · "
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "St. Louis Fed data for the bottom half",
+              "decorations": [
+                {
+                  "type": "LINK",
+                  "linkData": {
+                    "link": {
+                      "url": "https://fred.stlouisfed.org/series/WFRBSB50215"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "HEADING",
+        "headingData": {
+          "level": 2
+        },
+        "nodes": [
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "A subsidy can pay this month’s bill"
+            }
+          }
+        ]
+      },
+      {
+        "type": "PARAGRAPH",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "The Government Accountability Office found that 10.6 million adults in households receiving food assistance worked at some point in 2024, and about two-thirds of those workers reported full-time schedules. Congress has left the federal minimum wage at $7.25 since 2009. Food assistance keeps people fed. A living wage would let more people buy groceries with their own paychecks, pay down debt, and keep more money circulating at local businesses."
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": " "
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "Government Accountability Office",
+              "decorations": [
+                {
+                  "type": "LINK",
+                  "linkData": {
+                    "link": {
+                      "url": "https://www.gao.gov/products/gao-26-108703"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": " · "
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "U.S. Department of Labor",
+              "decorations": [
+                {
+                  "type": "LINK",
+                  "linkData": {
+                    "link": {
+                      "url": "https://www.dol.gov/agencies/whd/minimum-wage/faq"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "PARAGRAPH",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "In January 2026, House Democratic leaders made restoring enhanced Affordable Care Act tax credits their immediate priority. Those credits can keep coverage affordable. When taken in advance, they also send public dollars straight to the insurance company. Some Democrats have introduced Medicare for All. Party leaders put their weight behind renewing subsidies within the existing insurance system. Patients still face premiums, deductibles, and disputes over coverage. Insurers still sit between patients and care."
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": " "
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "House Democratic leadership",
+              "decorations": [
+                {
+                  "type": "LINK",
+                  "linkData": {
+                    "link": {
+                      "url": "https://jeffries.house.gov/2026/01/08/joint-democratic-leadership-statement-on-passage-of-the-affordable-care-act-tax-credit-extension/"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": " · "
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "HealthCare.gov",
+              "decorations": [
+                {
+                  "type": "LINK",
+                  "linkData": {
+                    "link": {
+                      "url": "https://www.healthcare.gov/lower-costs/save-on-monthly-premiums/"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": " · "
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "Medicare for All bill",
+              "decorations": [
+                {
+                  "type": "LINK",
+                  "linkData": {
+                    "link": {
+                      "url": "https://www.congress.gov/119/bills/hr3069/BILLS-119hr3069ih.pdf"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "PARAGRAPH",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "There’s political muscle behind that arrangement. In 2025 alone, the drug industry’s trade group PhRMA reported about $38 million in federal lobbying and the insurers’ trade group AHIP reported about $17 million. Hospitals and health systems also spend millions making their case to lawmakers. They can afford to be in the room whenever Congress decides who gets paid and how. Patients have to organize to be heard with anything like that consistency."
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": " "
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "Analysis of federal lobbying disclosures",
+              "decorations": [
+                {
+                  "type": "LINK",
+                  "linkData": {
+                    "link": {
+                      "url": "https://economyincontext.org/articles/who-lobbies-on-health-care.html"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "PARAGRAPH",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "Republicans offered a different answer in their 2025 tax and spending law. The Congressional Budget Office projected that its tax and benefit changes would leave lower-income households with fewer resources and households toward the top with more. The two parties’ choices have different consequences for people trying to get by. Neither approach restores workers’ bargaining power or makes health care a guarantee."
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": " "
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "Congressional Budget Office",
+              "decorations": [
+                {
+                  "type": "LINK",
+                  "linkData": {
+                    "link": {
+                      "url": "https://www.cbo.gov/publication/61367"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "HEADING",
+        "headingData": {
+          "level": 2
+        },
+        "nodes": [
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "Put the gains where people earn them"
+            }
+          }
+        ]
+      },
+      {
+        "type": "PARAGRAPH",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "When forty donors can put more than $2.4 billion into a midterm cycle before Election Day, their priorities are hard for either party to ignore. The largest donors favored Republicans in 2026, and some industries backed both parties. In a system that gives wealthy donors repeated access to lawmakers, working people need representatives who answer directly to their constituents."
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": " "
+            }
+          },
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "Brennan Center for Justice",
+              "decorations": [
+                {
+                  "type": "LINK",
+                  "linkData": {
+                    "link": {
+                      "url": "https://www.brennancenter.org/our-work/research-reports/big-changes-makeup-biggest-midterm-donors"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "PARAGRAPH",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "We should put a different set of demands in front of Congress. A wage floor that rises with the cost of living. Stronger rights to bargain for a share of productivity gains. Wider employee ownership and profit sharing. Universal health care that follows people when they change jobs, start a business, or retire. Keep the safety net strong while building an economy where more people can stand on their own earnings."
+            }
+          }
+        ]
+      },
+      {
+        "type": "PARAGRAPH",
+        "nodes": [
+          {
+            "type": "TEXT",
+            "textData": {
+              "text": "A worker who can save, leave a bad job, or take the risk of starting a business has choices. A neighborhood full of workers with those choices has customers for its small businesses and people with the time and means to invest in their community. That is what it would look like for capitalism to work on Main Street."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
