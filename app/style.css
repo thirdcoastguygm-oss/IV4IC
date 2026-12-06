@@ -128,3 +128,68 @@ header{padding:6px 24px}header h1{font-size:22px;line-height:1.15;margin:0 0 2px
 .media-card .civic-action {
   justify-self: start;
 }
+
+@media (min-width: 761px) {
+  .site-shell.signed-in.with-quotes {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+  }
+}
+
+.quote-panel {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid #c4cfdd;
+  border-left: 4px solid #38618a;
+  border-radius: 8px;
+  background: white;
+}
+
+.quote-sidebar .quote-panel {
+  margin-top: 0;
+}
+
+.quote-panel h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+}
+
+.quote-slides {
+  display: grid;
+}
+
+.quote-slide {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  margin: 0;
+}
+
+.quote-slide[data-current="true"] {
+  visibility: visible;
+}
+
+.quote-slide blockquote {
+  margin: 0 0 12px;
+  color: #17243a;
+  font: 1.125rem/1.45 Georgia, serif;
+}
+
+.quote-slide figcaption {
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+}
+
+.quote-controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.quote-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 10px;
+  margin: 0;
+  background: #e9eff6;
+  color: #203b59;
+}
