@@ -1,3 +1,4 @@
+import { pageMetadata, siteName, siteUrl } from '../../seo';
 import {notFound} from 'next/navigation';
 import ParticipationCallout from '../../participation-callout';
 import SiteBrand from '../../site-brand';
@@ -7,7 +8,42 @@ const directory=path.join(process.cwd(),'archive','wix');
 export const dynamicParams=false;
 export function generateStaticParams(){return fs.readdirSync(directory).filter(f=>f.endsWith('.json')).map(f=>({slug:f.slice(0,-5)}))}
 function read(slug){if(!/^[a-z0-9-]+$/.test(slug))notFound();const file=path.join(directory,slug+'.json');if(!fs.existsSync(file))notFound();return JSON.parse(fs.readFileSync(file,'utf8'))}
-export async function generateMetadata({params}){const p=read((await params).slug);return {title:p.title+' | IV4IC',description:p.excerpt}}
+function articleImage(post) {
+  const editorial = post.media?.editorialImage?.url;
+  return editorial?.startsWith('/') ? editorial :
+    safe(post.media?.wixMedia?.image?.url) || safe(post.media?.embedMedia?.thumbnail?.url);
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const post = read(slug);
+  return pageMetadata('/articles/' + slug, post.title, post.excerpt || post.title, {
+    image: articleImage(post),
+    article: {
+      publishedTime: post.firstPublishedDate,
+      modifiedTime: post.lastPublishedDate || post.firstPublishedDate,
+    },
+  });
+}
+
+function ArticleMetadata({ post, slug }) {
+  const image = articleImage(post);
+  const url = siteUrl + '/articles/' + slug;
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt,
+    ...(image && { image: [new URL(image, siteUrl).href] }),
+    datePublished: post.firstPublishedDate,
+    dateModified: post.lastPublishedDate || post.firstPublishedDate,
+    mainEntityOfPage: url,
+    publisher: { '@type': 'Organization', name: siteName, url: siteUrl },
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{
+    __html: JSON.stringify(data).replace(/</g, '\\u003c'),
+  }} />;
+}
 function safe(u){try{const x=new URL(u);return ['https:','http:'].includes(x.protocol)?x.href:undefined}catch{return undefined}}
 function Node({n}){const children=(n.nodes||[]).map((c,i)=><Node key={i} n={c}/>);switch(n.type){
 case 'TEXT':{let t=n.textData?.text||'';for(const d of n.textData?.decorations||[]){if(d.type==='BOLD')t=<strong>{t}</strong>;if(d.type==='ITALIC')t=<em>{t}</em>;if(d.type==='LINK'){const u=safe(d.linkData?.link?.url);if(u)t=<a href={u} rel="noopener noreferrer">{t}</a>}}return t}
@@ -39,4 +75,4 @@ const discussionPrompts = {
     'Try opening a conversation by asking what the other person wants from their representative. Bring one point of agreement to your district forum.',
 };
 
-export default async function Article({params}){const p=read((await params).slug);const editorialImage=p.media?.editorialImage;const cover=safe(p.media?.wixMedia?.image?.url);const video=safe(p.media?.embedMedia?.video?.url);return <><header><SiteBrand /><nav><a href="/">Home</a><a href="/articles">All articles</a><a href="/community">Community</a><a href="/pledges">Pledges</a><a href="/candidates">Candidates</a><a href="/media">Media Archive</a></nav></header><main style={{maxWidth:900,margin:'auto',padding:'1.5rem'}}><article><h1>{p.title}</h1>{p.firstPublishedDate&&<p><time dateTime={p.firstPublishedDate}>{new Date(p.firstPublishedDate).toLocaleDateString('en-US',{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'})}</time></p>}{editorialImage ? <img src={editorialImage.url} alt={editorialImage.alt} width={editorialImage.width} height={editorialImage.height} style={{maxWidth:'100%',height:'auto'}}/> : cover&&p.media?.displayed&&<img src={cover} alt="" style={{maxWidth:'100%',height:'auto'}}/>}{video&&<p><a href={video} rel="noopener noreferrer">Watch original accompanying video</a></p>}{p.richContent.nodes.map((n,i)=><Node key={i} n={n}/>)}<ParticipationCallout view={p.useParticipationCallout ? "election" : "article"} prompt={discussionPrompts[p.slug]}/></article><p><a href="/articles">Return to all articles</a></p></main></>}
+export default async function Article({params}){const {slug}=await params;const p=read(slug);const editorialImage=p.media?.editorialImage;const cover=safe(p.media?.wixMedia?.image?.url);const video=safe(p.media?.embedMedia?.video?.url);return <><ArticleMetadata post={p} slug={slug}/><header><SiteBrand /><nav><a href="/">Home</a><a href="/articles">All articles</a><a href="/community">Community</a><a href="/pledges">Pledges</a><a href="/candidates">Candidates</a><a href="/media">Media Archive</a></nav></header><main style={{maxWidth:900,margin:'auto',padding:'1.5rem'}}><article><h1>{p.title}</h1>{p.firstPublishedDate&&<p><time dateTime={p.firstPublishedDate}>{new Date(p.firstPublishedDate).toLocaleDateString('en-US',{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'})}</time></p>}{editorialImage ? <img src={editorialImage.url} alt={editorialImage.alt} width={editorialImage.width} height={editorialImage.height} style={{maxWidth:'100%',height:'auto'}}/> : cover&&p.media?.displayed&&<img src={cover} alt="" style={{maxWidth:'100%',height:'auto'}}/>}{video&&<p><a href={video} rel="noopener noreferrer">Watch original accompanying video</a></p>}{p.richContent.nodes.map((n,i)=><Node key={i} n={n}/>)}<ParticipationCallout view={p.useParticipationCallout ? "election" : "article"} prompt={discussionPrompts[p.slug]}/></article><p><a href="/articles">Return to all articles</a></p></main></>}

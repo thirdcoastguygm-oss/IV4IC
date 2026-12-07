@@ -1,9 +1,11 @@
+import { pageMetadata } from '../../seo';
 import Home from '../../page';
 
-export const metadata = {
-  title: 'U.S. House Strategy | IV4IC',
-  description: 'Why IV4IC is starting with a goal of electing at least 45 independent U.S. House members.',
-};
+export const metadata = pageMetadata(
+  '/strategy/house',
+  'How Independents Can Win U.S. House Seats',
+  'Why IV4IC starts with the U.S. House and how local volunteers can help an independent candidate run in their congressional district.'
+);
 
 export default function HouseStrategyPage() {
   return (

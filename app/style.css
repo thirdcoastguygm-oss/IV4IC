@@ -220,3 +220,13 @@ header{padding:6px 24px}header h1{font-size:22px;line-height:1.15;margin:0 0 2px
   gap: 0 16px;
   max-width: 620px;
 }
+
+.state-guide-links {
+  columns: 12rem;
+  padding-left: 1.5rem;
+}
+
+.state-guide-links li {
+  break-inside: avoid;
+  margin-bottom: 6px;
+}

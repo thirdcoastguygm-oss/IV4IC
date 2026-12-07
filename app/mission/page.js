@@ -1,9 +1,11 @@
+import { pageMetadata } from '../seo';
 import Home from '../page';
 
-export const metadata = {
-  title: 'Our Mission | IV4IC',
-  description: 'The mission of Independent Voters for Independent Candidates.',
-};
+export const metadata = pageMetadata(
+  '/mission',
+  'Our Mission for Independent Representation',
+  'Why IV4IC is working to elect independent members of Congress and how voters can help build an alternative to the two-party system.'
+);
 
 export default function MissionPage() {
   return (

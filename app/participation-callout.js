@@ -2,6 +2,11 @@ const districtForum = '/community#district-forums';
 const stateForum = '/community#state-forums';
 
 const invitations = {
+  'independent-voters': {
+    prompt: 'Start with a question in your district forum: who would you trust to represent your community in Congress?',
+    action: 'Find your district forum',
+    href: districtForum,
+  },
   home: {
     prompt: 'An independent campaign can start with one conversation. Ask your neighbors what they would want from someone who represents your district.',
     action: 'Find your district forum',

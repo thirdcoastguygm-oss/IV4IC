@@ -9,64 +9,10 @@ import {createClient} from '@supabase/supabase-js';
 import ModerationReports from './community/moderation-reports';
 import ForumRules from './community/forum-rules';
 import ForumDirectory from './community/forum-directory';
+import { electionOfficeDirectory, officeOrder, stateFilingGuides, stateGuidePath } from './resources/state-guides';
+import StateBallotEntries from './resources/state-ballot-entries';
 const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 const db=url&&key?createClient(url,key):null;
-const stateFilingGuides = {
-  "AK": "https://www.elections.alaska.gov/candidates/file-for-candidacy/",
-  "AL": "https://www.sos.alabama.gov/alabama-votes",
-  "AR": "https://www.sos.arkansas.gov/frequently-asked-questions/35",
-  "AZ": "https://azsos.gov/sites/default/files/docs/2026-Running-For-Office-Candidate-Guide-2026-0210.pdf#page=33",
-  "CA": "https://www.sos.ca.gov/elections/voter-nominated-offices",
-  "CO": "https://www.coloradosos.gov/pubs/rule_making/CurrentRules/8CCR1505-1/ElectionRules.pdf#page=26",
-  "CT": "https://portal.ct.gov/-/media/sots/electionservices/nominating_petitions_info/2026/november-2026/2026-ed-602b-nov.pdf?hash=0CBD96232B833715D3FDEA39EF3DB6B0&rev=5bf3290b376d42f085260e21aace8da5#page=1",
-  "DE": "https://delcode.delaware.gov/title15/Title15.pdf#page=49",
-  "FL": "https://www.flsenate.gov/Laws/Statutes/2026/99.0955",
-  "GA": "https://sos.ga.gov/sites/default/files/forms/Federal%20and%20State%20Candidate%20Qualifying%20FAQ_2026.pdf#page=1",
-  "HI": "https://elections.hawaii.gov/candidates/candidate-filing/",
-  "IA": "https://sos.iowa.gov/general-election",
-  "ID": "https://archive.voteidaho.gov/download/forms/2026/2026_Federal_Candidate_Independent.pdf",
-  "IL": "https://www.elections.il.gov/Downloads/ElectionOperations/AgencyForms/1%20CANDIDATES%20GUIDE/2026%20Candidate%27s%20Guide%20Amended%202-17-26.pdf#page=37",
-  "IN": "https://www.in.gov/sos/elections/files/2026-Voter-Registration-Guidebook-Revised-Apr-2026.FINAL.pdf#page=89",
-  "KS": "https://www.sos.ks.gov/elections/candidate-information.html",
-  "KY": "https://web.sos.ky.gov/CandidateFilingDocuments/USRepresentative_Independent.pdf#page=2",
-  "LA": "https://www.sos.la.gov/elections-voting/qualify-for-an-election",
-  "MA": "https://www.sec.state.ma.us/divisions/elections/download/getting-on-the-ballot/Candidates-Guide-2026.pdf#page=7",
-  "MD": "https://elections.maryland.gov/candidacy/",
-  "ME": "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/2026%20Candidates%20Guide%20to%20Ballot%20Access%20Final.pdf#page=24",
-  "MI": "https://www.michigan.gov/sos/-/media/Project/Websites/sos/Elections/Ballot-Access/FC-MAN-3-No-Party-Affiliation-Petition-Manual.pdf#page=23",
-  "MN": "https://www.sos.mn.gov/election-administration-campaigns/become-a-candidate/candidate-petitions/",
-  "MO": "https://www.sos.mo.gov/CMSImages/ElectionCandidates/2026FilingDocuments/2026IndependentCandidateInformation.pdf#page=1",
-  "MS": "https://www.sos.ms.gov/content/CandidateQualifying/default.aspx",
-  "MT": "https://sosmt.gov/elections/information-for-independent-minor-party-and-indigent-candidates/",
-  "NC": "https://www.ncsbe.gov/candidates/petitions/unaffiliated-candidate-petitions",
-  "ND": "https://www.sos.nd.gov/elections/candidate/become-candidate/federal",
-  "NE": "https://sos.nebraska.gov/sites/default/files/doc/elections/Candidates/Candidate_Filing_Guide.pdf#page=13",
-  "NH": "https://www.sos.nh.gov/elections/running-office",
-  "NJ": "https://www.nj.gov/state/elections/candidate-petitions.html",
-  "NM": "https://www.sos.nm.gov/wp-content/uploads/2026/04/2026-Nominating-Petition-Calculations-for-Minor-Parties-and-Independent.pdf",
-  "NV": "https://epubs.nsla.nv.gov/statepubs/epubs/632563-2024.pdf#page=3",
-  "NY": "https://elections.ny.gov/petition-information",
-  "OH": "https://www.ohiosos.gov/elections/candidates",
-  "OK": "https://oklahoma.gov/elections/candidates/2026-candidate-filing-information.html",
-  "OR": "https://sos.oregon.gov/elections/get-involved/pages/run-for-office.aspx",
-  "PA": "https://www.pa.gov/content/dam/copapwp-pagov/en/dos/programs/voting-and-elections/running-for-office/2026/petition-filing-2026/things%20you%20will%20need%20checklist%20%281%29.pdf#page=1",
-  "RI": "https://vote.sos.ri.gov/Candidates",
-  "SC": "https://scvotes.gov/candidates/",
-  "SD": "https://www.sdsos.gov/elections-voting/upcoming-elections/general-information/2026-Independent-Candidate-Information.aspx",
-  "TN": "https://sharetngov.tnsosfiles.com/sos/election/qualify/qu-wheretofile.pdf#page=1",
-  "TX": "https://txsos-prod.sos.texas.gov/elections/candidates-guide-2026",
-  "UT": "https://vote.utah.gov/2026-filing-forms-and-information/",
-  "VA": "https://www.elections.virginia.gov/media/candidatesandpacs/2026-candidate-bulletins/2026-11-03_US_House_Gen_Bulletin_%282-23-26%29.pdf#page=2",
-  "VT": "https://outside.vermont.gov/dept/sos/Elections_Division/election_info_resources/candidates/2026_general_election_independent_petition_consent_federal_county.pdf#page=3",
-  "WA": "https://www.sos.wa.gov/elections/elections-calendar/dates-and-deadlines",
-  "WI": "https://ethics.wi.gov/pages/candidates.aspx",
-  "WV": "https://sos.wv.gov/sites/default/files/2026-04/Running%20for%20Office.pdf#page=10",
-  "WY": "https://sos.wyo.gov/elections/candidateinformation.aspx"
-};
-
-const officeOrder = ['U.S. House', 'U.S. Senate', 'U.S. President'];
-const electionOfficeDirectory = 'https://www.fec.gov/introduction-campaign-finance/how-to-research-public-records/state-election-offices/';
-
 function BallotAccessResources({states, ballots, resources, loading}) {
   const [selectedState, setSelectedState] = useState('');
   const namesByCode = new Map(states.map(({code, name}) => [code, name]));
@@ -101,32 +47,8 @@ function BallotAccessResources({states, ballots, resources, loading}) {
           <p><a href={stateFilingGuides[selectedState] || electionOfficeDirectory}>{stateName} filing guidelines</a>{' · '}
             <a href={electionOfficeDirectory}>State election office directory</a>
           </p>
-          {records.map(record => {
-            const researchDate = new Intl.DateTimeFormat('en-US', {timeZone: 'UTC'}).format(new Date(record.verified_at));
-            const prefix = stateName + '. ';
-            const entry = record.requirements.startsWith(prefix) ? record.requirements.slice(prefix.length) : record.requirements;
-            const [cycleNote, signatureGuide, details] = entry.split('\n\n');
-            return (
-              <article key={record.id}>
-                <h4>{record.office} · {record.election_year}</h4>
-                <p><small>Best info available at the date of research {researchDate}</small></p>
-                {signatureGuide ? (
-                  <>
-                    <p>{cycleNote}</p>
-                    <p><strong>How many signatures do I need?</strong> {signatureGuide}</p>
-                    <p><a href={record.source_url}>Source for this signature rule</a></p>
-                    <p><a href={stateFilingGuides[selectedState] || electionOfficeDirectory}>{stateName} filing guidelines for dates and deadlines</a></p>
-                    {details && <details><summary>More about filing</summary><p>{details}</p></details>}
-                  </>
-                ) : (
-                  <>
-                    <p>{entry}</p>
-                    <p><a href={record.source_url}>Source for this {record.election_year} entry</a></p>
-                  </>
-                )}
-              </article>
-            );
-          })}
+          <p><a href={stateGuidePath({ name: stateName })}>Open the {stateName} ballot-access guide</a></p>
+          <StateBallotEntries records={records} stateName={stateName} filingGuide={stateFilingGuides[selectedState] || electionOfficeDirectory} heading="h4" />
           {!loading && !records.length && <p>Ballot-access records are currently unavailable for this state.</p>}
           {records.length > 0 && <ParticipationCallout view="state-resources" compact />}
         </section>
@@ -287,7 +209,7 @@ function selectForum(entry) {
   window.history.replaceState(null, '', '/community?forum=' + encodeURIComponent(entry.slug));
   requestAnimationFrame(() => discussionHeading.current?.focus());
 }
-return <><header><SiteBrand showTagline /><nav><a href="/">Home</a><a href="/membership">{user?"My account":"Join / Sign in"}</a><a href="/community">Community</a><a href="/articles">Articles</a><a href="/resources">Resources</a><a href="/mission">Mission</a><a href="/pledges">Pledges</a><a href="/candidates">Candidates</a><a href="/media">Media Archive</a></nav></header><div className={user?(view==='home'?"site-shell signed-in with-quotes":"site-shell signed-in"):"site-shell visitor"} style={view==='membership'?{gridTemplateColumns:'minmax(0,1fr)'}:undefined}><main>{view==='membership'&&!user&&<div style={{maxWidth:520,marginInline:'auto'}}><MembershipAccess initiallyRegistering/></div>}{view==='home'&&<><section className="hero"><h2>They say the definition of insanity is doing the same thing again and again and expecting different results.</h2><p>While everyone shouts for political change, y’all keep voting for the same two parties. That, my fellow Americans, is crazy.</p><p>It’s time to refresh the American experiment. Join us in the only path open for real hope of real change to retake our constitutional representation from those using it against our economic interest.</p><p>It’s time for common sense. It’s time for reason.</p><p><a href="/articles/the-takeaway-for-2028-no-one-is-really-talking-about">The Takeaway for 2028 No One Is Really Talking About</a></p></section><section aria-label="Explore IV4IC"><ul className="teaser-list">{[{href:'/articles',icon:'📰',title:'Bring facts and reasoned arguments to the political conversation.',description:'Examine research, historical perspectives, editorials and competing arguments about independent representation.'},{href:'/community',icon:'👥',title:'What’s happening in your congressional district?',description:'Connect with other citizens, exchange ideas and discuss local and national issues.'},{href:'/resources',icon:'📚',title:'What does it actually take to get an independent candidate on the ballot?',description:'Find your state’s petition requirements and see how to start gathering signatures.'},{href:'/mission',icon:'🎯',title:'What did America’s founders think about political parties?',description:'Explore their writings and the IV4IC mission.'},{href:'/pledges',icon:'✍️',title:'What commitments should voters expect from their representatives?',description:'Examine the IV4IC voter and candidate pledges and their proposed standards of accountability.'}].map(t=><li key={t.href}><a href={t.href}><span className="teaser-icon" aria-hidden="true">{t.icon}</span><span><strong>{t.title}</strong><span className="teaser-description">{t.description}</span></span></a></li>)}</ul></section></>}{view==='resources'&&<BallotAccessResources states={states} ballots={ballots} resources={resources} loading={ballotsLoading}/>}{(view==='mission'||view==='house-strategy'||view==='senate-strategy'||view==='media')&&children}{view==='candidates'&&<CandidateDirectory db={db} states={states} districts={districts}/>}
+return <><header><SiteBrand showTagline /><nav><a href="/">Home</a><a href="/membership">{user?"My account":"Join / Sign in"}</a><a href="/community">Community</a><a href="/articles">Articles</a><a href="/resources">Resources</a><a href="/mission">Mission</a><a href="/pledges">Pledges</a><a href="/candidates">Candidates</a><a href="/media">Media Archive</a></nav></header><div className={user?(view==='home'?"site-shell signed-in with-quotes":"site-shell signed-in"):"site-shell visitor"} style={view==='membership'?{gridTemplateColumns:'minmax(0,1fr)'}:undefined}><main>{view==='membership'&&!user&&<div style={{maxWidth:520,marginInline:'auto'}}><MembershipAccess initiallyRegistering/></div>}{view==='home'&&<><section className="hero"><h2>They say the definition of insanity is doing the same thing again and again and expecting different results.</h2><p>While everyone shouts for political change, y’all keep voting for the same two parties. That, my fellow Americans, is crazy.</p><p>It’s time to refresh the American experiment. Join us in the only path open for real hope of real change to retake our constitutional representation from those using it against our economic interest.</p><p>It’s time for common sense. It’s time for reason.</p><p><a href="/articles/the-takeaway-for-2028-no-one-is-really-talking-about">The Takeaway for 2028 No One Is Really Talking About</a></p></section><section aria-label="Explore IV4IC"><p><a href="/independent-voters">Independent voters: find your community and get involved</a></p><ul className="teaser-list">{[{href:'/articles',icon:'📰',title:'Bring facts and reasoned arguments to the political conversation.',description:'Examine research, historical perspectives, editorials and competing arguments about independent representation.'},{href:'/community',icon:'👥',title:'What’s happening in your congressional district?',description:'Connect with other citizens, exchange ideas and discuss local and national issues.'},{href:'/resources',icon:'📚',title:'What does it actually take to get an independent candidate on the ballot?',description:'Find your state’s petition requirements and see how to start gathering signatures.'},{href:'/mission',icon:'🎯',title:'What did America’s founders think about political parties?',description:'Explore their writings and the IV4IC mission.'},{href:'/pledges',icon:'✍️',title:'What commitments should voters expect from their representatives?',description:'Examine the IV4IC voter and candidate pledges and their proposed standards of accountability.'}].map(t=><li key={t.href}><a href={t.href}><span className="teaser-icon" aria-hidden="true">{t.icon}</span><span><strong>{t.title}</strong><span className="teaser-description">{t.description}</span></span></a></li>)}</ul></section></>}{view==='resources'&&<><BallotAccessResources states={states} ballots={ballots} resources={resources} loading={ballotsLoading}/>{children}</>}{(view==='mission'||view==='house-strategy'||view==='senate-strategy'||view==='media'||view==='independent-voters'||view==='state-resources')&&children}{view==='candidates'&&<CandidateDirectory db={db} states={states} districts={districts}/>}
 {view==='pledges'&&<><section id="pledges"><h2>Voter and candidate pledges</h2><h3>Independent Voter Pledge</h3><p>I pledge to support independent candidates who sign and uphold the Independent Candidate Pledge. I will judge candidates by their integrity, actions and commitment to their constituents, rather than by political party affiliation. I recognize that restoring representative government requires my participation, not merely my vote.</p><VoterPledge key={user?.id ?? "guest"} db={db} signedIn={Boolean(user)}/><h3 id="candidate-pledge">Independent Candidate Pledge</h3><p>My allegiance is to the Constitution of the United States and the people I represent, above political parties, donors, corporations and special interests.</p><p>If elected, I pledge to:</p><ul><li><strong>Put constituents first.</strong> Place the interests of the people I represent above those of any political party, donor, corporation or special interest.</li><li><strong>Reverse trickle-down economics.</strong> Pursue policies that restore economic opportunity, strengthen working households and reverse the disproportionate concentration of wealth and economic power.</li><li><strong>Reform campaign finance.</strong> Work to eliminate the disproportionate political influence of concentrated wealth, corporations and special interests.</li><li><strong>Restore electoral competition.</strong> Remove unfair barriers to independent candidates entering elections, appearing on ballots and participating in public debates.</li><li><strong>Uphold the rule of law.</strong> Defend and uphold the laws of the United States and work to ensure that those who violate them are held accountable through due process, regardless of their wealth, position, connections to power or political influence. No person is above the law.</li><li><strong>Root out corruption and prevent its recurrence.</strong> Expose and address corruption wherever it exists, regardless of party affiliation. Pursue legislation that closes loopholes, strengthens independent oversight, prevents conflicts of interest and establishes enforceable safeguards against the abuse of public office and political power.</li></ul><p>I pledge to conduct my public service transparently, remain accountable to my constituents and never place personal or political gain above my obligations to the American people.</p><CandidateSigning key={user?.id ?? "visitor"} db={db} userId={user?.id}/></section></>}{!db&&<p role="alert">Database configuration missing. Contact the administrator.</p>}{message&&<p className="notice" role="status">{message}</p>}
 {view==='community'&&<><section id="community"><h2>Community forums</h2><div id="moderation-urgent-alert" role="status"/><ForumRules/>
 <div className="community-forum-layout">

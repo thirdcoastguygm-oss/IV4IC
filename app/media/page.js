@@ -1,10 +1,12 @@
+import { pageMetadata } from '../seo';
 import Home from '../page';
 import MediaCollection from './media-collection';
 
-export const metadata = {
-  title: 'Media Archive | IV4IC',
-  description: 'Preview and download IV4IC memes, video shorts, infographics, and graphics to share.',
-};
+export const metadata = pageMetadata(
+  '/media',
+  'Independent Voter Media Archive',
+  'Preview and download IV4IC graphics, memes, infographics and short videos for sharing.'
+);
 
 export default function MediaPage() {
   return (

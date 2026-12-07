@@ -1,9 +1,11 @@
+import { pageMetadata } from '../../seo';
 import Home from '../../page';
 
-export const metadata = {
-  title: 'U.S. Senate Strategy | IV4IC',
-  description: 'IV4IC aims for six independent Senate seats in the first election cycle and nearly 20 total by the third.',
-};
+export const metadata = pageMetadata(
+  '/strategy/senate',
+  'Strategy for Electing Independent U.S. Senators',
+  'How IV4IC plans to win six independent U.S. Senate seats in its first cycle and build toward nearly twenty across three election cycles.'
+);
 
 export default function SenateStrategyPage() {
   return (
