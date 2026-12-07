@@ -14,10 +14,20 @@ function articleImage(post) {
     safe(post.media?.wixMedia?.image?.url) || safe(post.media?.embedMedia?.thumbnail?.url);
 }
 
+const searchDescriptions = {
+  'both-parties-and-the-media-screwed-us-time-to-go-independent':
+    'Fed up with Democrats and Republicans? Explore the case for independent congressional candidates and what they can offer voters looking for another choice.',
+  'the-takeaway-for-2028-no-one-is-really-talking-about':
+    'Can an independent candidate win? Explore how voters can turn support for independents into viable congressional campaigns in 2028.',
+  'why-the-independent-movement-should-start-with-the-u-s-house-of-representatives':
+    'Why start with the U.S. House? See how independent candidates can build local support and compete for Congress district by district.',
+};
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = read(slug);
-  return pageMetadata('/articles/' + slug, post.title, post.excerpt || post.title, {
+  const description = searchDescriptions[slug] || post.excerpt || post.title;
+  return pageMetadata('/articles/' + slug, post.title, description, {
     image: articleImage(post),
     article: {
       publishedTime: post.firstPublishedDate,
@@ -33,7 +43,7 @@ function ArticleMetadata({ post, slug }) {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
-    description: post.excerpt,
+    description: searchDescriptions[slug] || post.excerpt,
     ...(image && { image: [new URL(image, siteUrl).href] }),
     datePublished: post.firstPublishedDate,
     dateModified: post.lastPublishedDate || post.firstPublishedDate,
